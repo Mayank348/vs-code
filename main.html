@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Athen’s Supermarket</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#2563eb;
+  --dark:#0f172a;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --border:#e5e7eb;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+}
+
+header{
+  background:var(--dark);
+  color:white;
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:24px;
+  font-weight:700;
+}
+
+.logo{
+  width:45px;height:45px;
+  border-radius:50%;
+  background:var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.section{
+  display:none;
+  max-width:1100px;
+  margin:25px auto 110px;
+  padding:20px;
+}
+.section.active{display:block;}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,0.08);
+  margin-bottom:20px;
+}
+
+h2,h3{
+  color:var(--dark);
+  border-left:5px solid var(--primary);
+  padding-left:10px;
+}
+
+input,button,select{
+  padding:10px;
+  font-size:15px;
+  border-radius:6px;
+  border:1px solid var(--border);
+}
+
+button{
+  background:var(--primary);
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+th{
+  background:var(--primary);
+  color:white;
+  padding:10px;
+}
+td{
+  padding:10px;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+
+.nav{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:var(--dark);
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+}
+.nav button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:13px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">A</div>
+  Athen’s Supermarket
+</header>
+
+<!-- HOME--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+<style>
+:root{
+  --primary:#2563eb;
+  --dark:#0f172a;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --border:#e5e7eb;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+}
+
+/* HEADER */
+header{
+  background:var(--dark);
+  color:white;
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:24px;
+  font-weight:700;
+}
+
+.logo{
+  width:45px;height:45px;
+  border-radius:50%;
+  background:var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* SECTIONS */
+.section{
+  display:none;
+  max-width:1100px;
+  margin:25px auto 110px;
+  padding:20px;
+}
+.section.active{display:block;}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 8px 22px rgba(0,0,0,0.08);
+  margin-bottom:20px;
+}
+
+h2,h3{
+  color:var(--dark);
+  border-left:5px solid var(--primary);
+  padding-left:10px;
+}
+
+/* NAV */
+.nav{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:var(--dark);
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+}
+.nav button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:13px;
+}
+
+/* HOME BACKGROUND */
+#home{
+  background:url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+  min-height:70vh;
+  position:relative;
+}
+
+#home::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+
+#home .card{
+  position:relative;
+  z-index:1;
+  color:white;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(6px);
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+
+.popup-box{
+  background:white;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+</style>
+</head>
+
+<body>
+
+>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="card">
+    <h2>Welcome to Athen’s Supermarket</h2>
+    <p>
+      ✔ Smart Billing System <br>
+      ✔ Employee Management <br>
+      ✔ Real-time Stock Control <br><br>
+      Professional supermarket management solution.
+    </p>
+  </div>
+</div>
+
+<!-- POPUP (AUTO CLOSE) -->
+<div id="shopPopup" class="popup">
+  <div class="popup-box">
+    <h3>🏪 Athen’s Supermarket</h3>
+    <p>
+      Open: 8 AM – 10 PM <br>
+      contact no – 8856898113 <br>
+      Smart • Fast • Secure
+    </p>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="show('home')">🏠 Home</button>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll(".section")
+    .forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* AUTO CLOSE POPUP AFTER 3 SECONDS */
+window.onload = () => {
+  setTimeout(() => {
+    document.getElementById("shopPopup").style.display = "none";
+  }, 3000); // 3000ms = 3 seconds
+};
+</script>
+
+<!-- BILL ---------------------------------------------------------------------------------------------------------------------------------------- -->
+<div id="bill" class="section">
+  <div class="card">
+    <h2>Billing Section</h2>
+    <input placeholder="Customer Name" id="cust">
+    <input placeholder="Phone Number" id="phone"><br><br>
+
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+      </thead>
+      <tbody id="billBody"></tbody>
+      <tfoot>
+        <tr>
+          <td><input id="item"></td>
+          <td><input type="number" id="qty"></td>
+          <td><input type="number" id="price"></td>
+          <td><button onclick="addItem()">Add</button></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h3 id="total">Total: ₹0</h3>
+  </div>
+</div>
+
+<!-- WORKERS---------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+ <style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f6f9;
+  padding:20px;
+}
+input,select,button{
+  padding:8px;
+  margin:5px;
+}
+button{cursor:pointer}
+
+.card{
+  background:#fff;
+  padding:15px;
+  margin-bottom:20px;
+  border-radius:6px;
+  box-shadow:0 2px 5px rgba(0,0,0,.1);
+}
+
+.worker-box{
+  border:1px solid #ddd;
+  padding:12px;
+  margin-top:10px;
+}
+
+.calendar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  margin:8px 0;
+}
+
+.day{
+  width:28px;
+  height:28px;
+  line-height:28px;
+  font-size:12px;
+  text-align:center;
+  border-radius:4px;
+  cursor:pointer;
+  color:#fff;
+}
+
+.present{background:#22c55e;}
+.absent{background:#ef4444;}
+
+.total-box{
+  font-weight:bold;
+  margin-top:8px;
+}
+</style>
+<div id="workers" class="section">
+
+  <div class="card">
+ 
+    <h2>Employee Management System</h2>
+
+<!-- ADD SECTION -->
+<div class="card">
+  <h3>Add Worker Section (Helper, Billing, Driver)</h3>
+  <input id="newSection" placeholder="Section name">
+  <button onclick="addWorkerSection()">Add Section</button>
+</div>
+
+<!-- ADD WORKER -->
+<div class="card">
+  <h3>Add Employee</h3>
+  <input id="wName" placeholder="Employee Name">
+  <input id="wRole" placeholder="Role">
+  <input id="wSalary" type="number" placeholder="Monthly Salary">
+  <select id="sectionSelect"></select>
+  <button onclick="addWorker()">Add Employee</button>
+</div>
+
+<!-- SELECT EMPLOYEE -->
+<div class="card">
+  <h3>Select Employee</h3>
+  <select id="filterSection" onchange="loadEmployees()"></select>
+  <select id="employeeSelect" onchange="renderEmployee()"></select>
+  <select id="monthSelect" onchange="renderEmployee()"></select>
+  <select id="yearSelect"></select>
+</div>
+
+<div id="employeeView"></div>
+
+<script>
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const currentMonth = months[new Date().getMonth()];
+const currentYear = new Date().getFullYear();
+
+let workerSections = {
+  "Helper": [],
+  "Billing": [],
+  "Driver": []
+};
+
+/* Month & Year */
+months.forEach(m=>monthSelect.innerHTML+=`<option>${m}</option>`);
+monthSelect.value=currentMonth;
+
+for(let y=currentYear-2;y<=currentYear+2;y++){
+  yearSelect.innerHTML+=`<option>${y}</option>`;
+}
+yearSelect.value=currentYear;
+
+/* Add Section */
+function addWorkerSection(){
+  let name=newSection.value.trim();
+  if(!name||workerSections[name]) return;
+  workerSections[name]=[];
+  newSection.value="";
+  refreshSections();
+}
+
+/* Add Employee */
+function addWorker(){
+  let name=wName.value.trim();
+  let role=wRole.value.trim();
+  let salary=parseFloat(wSalary.value);
+  let section=sectionSelect.value;
+  if(!name||!role||isNaN(salary)||!section) return;
+
+  let attendance={}, history={};
+  months.forEach(m=>{
+    attendance[m]=Array(30).fill(false);
+    history[m]=0;
+  });
+
+  workerSections[section].push({name,role,salary,attendance,history});
+  wName.value=wRole.value=wSalary.value="";
+  refreshSections();
+}
+
+/* Refresh Sections */
+function refreshSections(){
+  sectionSelect.innerHTML="";
+  filterSection.innerHTML="";
+  for(let sec in workerSections){
+    sectionSelect.innerHTML+=`<option>${sec}</option>`;
+    filterSection.innerHTML+=`<option>${sec}</option>`;
+  }
+  loadEmployees();
+}
+
+/* Load employees of selected section */
+function loadEmployees(){
+  employeeSelect.innerHTML="";
+  let sec=filterSection.value;
+  if(!sec) return;
+
+  workerSections[sec].forEach((w,i)=>{
+    employeeSelect.innerHTML+=
+      `<option value="${i}">${w.name}</option>`;
+  });
+  renderEmployee();
+}
+
+/* Toggle attendance */
+function toggleDay(section,index,day){
+  let m=monthSelect.value;
+  let emp=workerSections[section][index];
+  emp.attendance[m][day]=!emp.attendance[m][day];
+  calculateSalary(emp,m);
+  renderEmployee();
+}
+
+/* Salary calculation */
+function calculateSalary(emp,month){
+  let present=emp.attendance[month].filter(d=>d).length;
+  emp.history[month]=Math.round((emp.salary/30)*present);
+}
+
+/* Render one employee */
+function renderEmployee(){
+  employeeView.innerHTML="";
+  let sec=filterSection.value;
+  let idx=employeeSelect.value;
+  if(sec===undefined||idx==="") return;
+
+  let emp=workerSections[sec][idx];
+  let m=monthSelect.value;
+
+  let yearly=0;
+  months.forEach(x=>yearly+=emp.history[x]);
+
+  let html=`
+  <div class="card worker-box">
+    <h3>${emp.name} (${emp.role})</h3>
+    <div>Section: ${sec}</div>
+    <div>Salary: ₹${emp.salary}/month</div>
+
+    <h4>${m} Attendance</h4>
+    <div class="calendar">`;
+
+  emp.attendance[m].forEach((d,di)=>{
+    html+=`
+    <span class="day ${d?'present':'absent'}"
+      onclick="toggleDay('${sec}',${idx},${di})">
+      ${di+1}
+    </span>`;
+  });
+
+  html+=`
+    </div>
+    <div class="total-box">Month Salary: ₹${emp.history[m]}</div>
+    <div class="total-box">Yearly Salary: ₹${yearly}</div>
+  </div>`;
+
+  employeeView.innerHTML=html;
+}
+
+refreshSections();
+</script>
+  </div>
+
+</div>
+<!-- STOCK -->
+<div id="stock" class="section">
+  <div class="card">
+    <h2>Stock Management</h2>
+
+    <!-- SEARCH BOX -->
+    <h3>Search Product (Atom)</h3>
+    <input id="searchBox" placeholder="Search product name">
+    <button onclick="searchProduct()">Search</button>
+    <p id="searchResult"></p>
+
+    <hr><br>
+
+    <h3>Add Category</h3>
+    <input id="newCat" placeholder="Category name">
+    <button onclick="addCategory()">Add Category</button>
+
+    <h3>Add Product</h3>
+    <select id="catSelect"></select>
+    <input id="prodName" placeholder="Product name">
+    <input type="number" id="prodQty" placeholder="Quantity">
+    <button onclick="addProduct()">Add / Update</button>
+  </div>
+
+  <div id="stockView"></div>
+
+  <div class="card">
+    <h3 id="summary"></h3>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button onclick="show('home')">🏠 Home</button>
+  <button onclick="show('bill')">🧾 Bill</button>
+  <button onclick="show('workers')">👷 Workers</button>
+  <button onclick="show('stock')">📦 Stock</button>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll(".section")
+    .forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* BILL */
+let totalAmt=0;
+function addItem(){
+  let t=qty.value*price.value;
+  totalAmt+=t;
+  let r=billBody.insertRow();
+  r.insertCell(0).innerText=item.value;
+  r.insertCell(1).innerText=qty.value;
+  r.insertCell(2).innerText=price.value;
+  r.insertCell(3).innerText=t;
+  total.innerText="Total: ₹"+totalAmt;
+  item.value=qty.value=price.value="";
+}
+
+/* STOCK */
+let store={
+  "Chocolates":{"Dairy Milk":20,"KitKat":15},
+  "Groceries":{"Rice":50,"Wheat":40},
+  "Masala":{"Garam Masala":25}
+};
+
+function addCategory(){
+  if(newCat.value && !store[newCat.value]){
+    store[newCat.value]={};
+    newCat.value="";
+    renderStock();
+  }
+}
+
+function addProduct(){
+  let c=catSelect.value;
+  if(!store[c]) return;
+  store[c][prodName.value]=(store[c][prodName.value]||0)+Number(prodQty.value);
+  prodName.value=prodQty.value="";
+  renderStock();
+}
+
+function editProduct(c,p){
+  let q=prompt("New quantity",store[c][p]);
+  if(q!==null){store[c][p]=Number(q);renderStock();}
+}
+
+function delProduct(c,p){
+  delete store[c][p];
+  renderStock();
+}
+
+/* SEARCH LOGIC */
+function searchProduct(){
+  let key = searchBox.value.toLowerCase();
+  searchResult.innerHTML="";
+  if(!key) return;
+
+  for(let c in store){
+    for(let p in store[c]){
+      if(p.toLowerCase().includes(key)){
+        searchResult.innerHTML =
+          `<b>Product:</b> ${p} <br>
+           <b>Category:</b> ${c} <br>
+           <b>Quantity:</b> ${store[c][p]}`;
+        return;
+      }
+    }
+  }
+  searchResult.innerHTML="❌ Product not found in store";
+}
+
+function renderStock(){
+  stockView.innerHTML="";
+  catSelect.innerHTML="";
+  let tp=0,tq=0;
+
+  for(let c in store){
+    let o=document.createElement("option");
+    o.textContent=c;
+    catSelect.appendChild(o);
+
+    let card=document.createElement("div");
+    card.className="card";
+    let html=`<h3>${c}</h3><table>
+      <tr><th>Product</th><th>Qty</th><th>Action</th></tr>`;
+    for(let p in store[c]){
+      html+=`<tr>
+        <td>${p}</td>
+        <td>${store[c][p]}</td>
+        <td>
+          <button onclick="editProduct('${c}','${p}')">✏️</button>
+          <button onclick="delProduct('${c}','${p}')">🗑</button>
+        </td>
+      </tr>`;
+      tp++; tq+=store[c][p];
+    }
+    html+="</table>";
+    card.innerHTML=html;
+    stockView.appendChild(card);
+  }
+  summary.innerText=`Categories: ${Object.keys(store).length} | Products: ${tp} | Total Qty: ${tq}`;
+}
+renderStock();
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Athen’s Supermarket</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#2563eb;
+  --dark:#0f172a;
+  --card:#ffffff;
+  --border:#e5e7eb;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+
+  /* ✅ BACKGROUND IMAGE */
+  background-image: url("https://images.unsplash.com/photo-1542838132-92c53300491e");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Optional overlay for better readability */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,0.85);
+  z-index:-1;
+}
+
+header{
+  background:var(--dark);
+  color:white;
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:24px;
+  font-weight:700;
+}
+
+.section{
+  max-width:1100px;
+  margin:25px auto;
+  padding:20px;
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+
+</html>
+
+</body>
+</html>
